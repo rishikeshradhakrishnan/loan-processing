@@ -1,0 +1,3 @@
+app:
+  rabbit:
+    approved-queue: approved.queue.test

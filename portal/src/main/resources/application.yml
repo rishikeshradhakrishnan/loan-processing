@@ -1,0 +1,31 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: portal
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: ${SPRING_RABBITMQ_PORT:5672}
+    username: ${SPRING_RABBITMQ_USERNAME:guest}
+    password: ${SPRING_RABBITMQ_PASSWORD:guest}
+  thymeleaf:
+    cache: false
+app:
+  rest:
+    base-url: ${APP_REST_BASE_URL:http://localhost:8081}
+    timeout-seconds: ${APP_REST_TIMEOUT_SECONDS:5}
+  rabbit:
+    applications-queue: ${APP_RABBIT_APPLICATIONS_QUEUE:applications.queue}
+  external-mq:
+    windows: ${APP_EXTERNAL_MQ_WINDOWS:}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+logging:
+  level:
+    com.antcapital.loan: INFO

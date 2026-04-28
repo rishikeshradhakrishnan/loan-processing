@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Ant Capital — Apply</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/>
+</head>
+<body>
+<main class="card">
+    <header class="row">
+        <h1>New loan application</h1>
+        <span class="muted">Signed in as <strong th:text="${customerName}">Customer</strong></span>
+    </header>
+
+    <div th:if="${errorMessage}" class="alert" th:text="${errorMessage}">Error</div>
+
+    <form method="post" th:action="@{/apply}" th:object="${applyForm}">
+        <label for="amount">Amount (USD)</label>
+        <input id="amount" name="amount" type="number" min="1" th:value="*{amount}" required/>
+        <p class="field-error" th:if="${#fields.hasErrors('amount')}" th:errors="*{amount}">amount error</p>
+
+        <label for="loanType">Loan type</label>
+        <select id="loanType" name="loanType" required>
+            <option value="">Select...</option>
+            <option value="PERSONAL" th:selected="${applyForm.loanType == 'PERSONAL'}">Personal</option>
+            <option value="AUTO" th:selected="${applyForm.loanType == 'AUTO'}">Auto</option>
+            <option value="HOME" th:selected="${applyForm.loanType == 'HOME'}">Home</option>
+        </select>
+        <p class="field-error" th:if="${#fields.hasErrors('loanType')}" th:errors="*{loanType}">loanType error</p>
+
+        <button type="submit">Submit application</button>
+    </form>
+</main>
+</body>
+</html>

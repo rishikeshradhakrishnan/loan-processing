@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Ant Capital — Application submitted</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/>
+</head>
+<body>
+<main class="card">
+    <h1>Application received</h1>
+    <p>Thanks <strong th:text="${customerName}">Customer</strong>, your application is in the queue.</p>
+
+    <dl class="summary">
+        <dt>Application ID</dt>
+        <dd th:text="${applicationId}">id</dd>
+        <dt>Amount</dt>
+        <dd th:text="${amount}">amount</dd>
+        <dt>Loan type</dt>
+        <dd th:text="${loanType}">type</dd>
+    </dl>
+
+    <a class="button" th:href="@{/apply}">Submit another</a>
+</main>
+</body>
+</html>

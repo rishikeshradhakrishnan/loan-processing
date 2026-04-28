@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Ant Capital — Sign in</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/>
+</head>
+<body>
+<main class="card">
+    <h1>Ant Capital</h1>
+    <p class="subtitle">Customer portal</p>
+
+    <div th:if="${errorMessage}" class="alert" th:text="${errorMessage}">Error</div>
+
+    <form method="post" th:action="@{/login}" th:object="${loginForm}">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" th:value="*{name}" required autofocus/>
+
+        <label for="passcode">Passcode</label>
+        <input id="passcode" name="passcode" type="password" required/>
+
+        <button type="submit">Sign in</button>
+    </form>
+</main>
+</body>
+</html>

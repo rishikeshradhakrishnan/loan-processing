@@ -1,0 +1,41 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: processor
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/loan?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:welcome1}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+    open-in-view: false
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: ${SPRING_RABBITMQ_PORT:5672}
+    username: ${SPRING_RABBITMQ_USERNAME:guest}
+    password: ${SPRING_RABBITMQ_PASSWORD:guest}
+app:
+  rabbit:
+    approved-queue: ${APP_RABBIT_APPROVED_QUEUE:approved.queue}
+  credit:
+    fico-cutoff: ${APP_CREDIT_FICO_CUTOFF:650}
+    platinum-bonus-pct: ${APP_CREDIT_PLATINUM_BONUS_PCT:5}
+  async:
+    pool-size: ${APP_ASYNC_POOL_SIZE:8}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+logging:
+  level:
+    com.antcapital.loan: INFO

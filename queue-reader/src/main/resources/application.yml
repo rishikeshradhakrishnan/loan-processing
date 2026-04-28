@@ -1,0 +1,24 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: queue-reader
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: ${SPRING_RABBITMQ_PORT:5672}
+    username: ${SPRING_RABBITMQ_USERNAME:guest}
+    password: ${SPRING_RABBITMQ_PASSWORD:guest}
+app:
+  rabbit:
+    approved-queue: ${APP_RABBIT_APPROVED_QUEUE:approved.queue}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+logging:
+  level:
+    com.antcapital.loan: INFO
